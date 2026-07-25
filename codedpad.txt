@@ -1,0 +1,1156 @@
+/*Looping
+-------------
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : " );
+int no=sc.nextInt();
+for(int i=1;i<=no;i++)
+{
+System.out.print(i + " ");
+
+} // i++
+}
+}
+---------------
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+ 
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : " );
+int no=sc.nextInt();
+for(int i=1;i<=no;)
+{
+System.out.print(i + " ");
+i++;
+} // i++
+}
+}
+---------------------
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+int i=0;
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : " );
+int no=sc.nextInt();
+for(;i++<no;)
+{
+System.out.print(i + " ");
+
+} // i++
+}
+}
+--------------------
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{ 
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : " );
+int no=sc.nextInt();
+int i, j;
+for(i=1,j=1;i<=no && j<=no ;i=i+2 , j=j+3)
+{
+System.out.println("i is : " + i + " - j is : " + j);
+} 
+}
+}
+--------------------------
+Ex :
+Test case:
+input : No -10
+            Table - 5
+output :
+
+1*5=5
+2*5=10
+.
+.
+.
+10*5=50
+---------------------------------
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{ 
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : " );
+int no=sc.nextInt(); 
+System.out.print("Enter Table : " );
+int table=sc.nextInt();
+
+for(int i=1 ;i<=no ;i++)
+{
+System.out.println(i+" * " + table + " = " + (i*table));
+} 
+}
+}
+------------------------------
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{ 
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : " );
+int no=sc.nextInt();  // 5
+
+for(int i=1 ;i<=no ;i++) // outer for
+{
+    for(int j=1;j<=i;j++) // inner for
+    {
+     System.out.print(j + " ");
+   }  // j++
+   System.out.println();
+} // i++
+}
+}
+----------------------------
+0 , 1 - binary digits - (bits)
+8 bit 	-	1 byte
+1024 byte -	1 kilo byte
+1024 kb	-	1 Mega byte
+1024 mb	-	1 Giga byte
+1024 gb	-	1 Tera byte
+1024 tb	-	1 peta byte
+1024 pb	-	1 exa byte
+----------------------------------
+A - 
+Step 1- convert to ascii - 65
+Step 2- Then convert to binary
+
+65 % 2	-	1
+32 % 2	-	0
+16 % 2	-	0
+8   % 2	-	0
+4   % 2	-	0
+2   % 2	-	0
+1 % 2	- 	1
+
+0 1 0 0 0 0 0 1
+------------------------------
+
+60	-	0 0 1 1 1 1 0 0 &
+13    -	0 0 0 0 1 1 0 1
+              ------------------------
+                0 0 0 0 1 1 0 0	- 12
+              -----------------------
+
+&& - and
+& - bitwise and
+
+
+60	-	0 0 1 1 1 1 0 0 |
+13    -	0 0 0 0 1 1 0 1
+              ------------------------
+                0 0 1 1 1 1 0 1	- 61
+              -----------------------
+
+
+60	-	0 0 1 1 1 1 0 0 ^
+13    -	0 0 0 0 1 1 0 1
+              ------------------------
+                0 0 1 1 0 0 0 1	- 49
+              -----------------------
+
+60	-	0 0 1 1 1 1 0 0 ~
+                 -------------------
+                1 1 0 0 0 0 1 1
+=======================
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{ 
+ int a=60;   // 
+int b=13;   // 
+int c;
+c=a&b;   // 12
+System.out.println("c is : " + c);
+c=a|b;   // 61
+System.out.println("c is : " + c);
+c=a^b;   //  49
+System.out.println("c is : " + c); 
+c=~a;   //  - 61
+System.out.println("c is : " + c); 
+}
+}
+====================
+LC : 231. Power of Two
+
+16 - 0 0 0 1 0 0 0 0 &
+15 - 0 0 0 0 1 1 1 1
+--------------------------
+      0 0 0 0 0 0 0 0 
+
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+        return n> 0 &&  (n&(n-1))==0; 
+    }
+}
+-----------------------
+class Solution {
+    public int addDigits(int num) {      
+        while(num>=10) // outer while
+	{
+         int sum=0;
+         while(num>0) // inner while
+         {
+         sum=sum+(num%10); // 8
+         num=num/10; // 3
+	}
+      num=sum;
+    }
+    return num;
+}
+}
+----------------------
+342. Power of Four
+
+class Solution {
+    public boolean isPowerOfFour(int n) {
+       if(n<=0)
+         return false;
+        while(n>1)
+        {
+            if(n%4!=0)
+                return false;
+            n=n/4;
+        }  
+        return true;
+    }
+}
+--------------------------
+ 1281. Subtract the Product and Sum of Digits of an Integer
+class Solution {
+    public int subtractProductAndSum(int n) {
+        int sum=0, pro=1;
+      while(n>0)
+      {
+      int digit = n%10;
+       sum+=digit;
+       pro*=digit;
+       n=n/10;
+       }
+ return pro-sum;
+    }
+} 
+
+---------------------------
+https://meet.google.com/xnx-ciid-jeo
+
+
+class main
+{
+public static void main(String args[])
+{
+int num=1234;
+char ch[]=String.valueOf(num).toCharArray();
+
+for (char c:ch)  // Enhanced For - Specially designed for arrays and objects
+{
+System.out.println(c + " - KLU");
+}
+
+}
+}
+------------------------------
+class main
+{
+public static void main(String args[])
+{  
+String columnTitle="ABCD";
+ int res=0;
+        for(char ch:columnTitle.toCharArray())
+        {
+            res=res*26+(ch-'A'+1);
+  System.out.println(res);
+        }
+        System.out.println("Final Result : " + res);
+}
+}
+-----------------------------------
+class main
+{
+public static void main(String args[])
+{  
+String no1="123";
+String no2="456"; 
+        System.out.println("Sum is " + (Integer.parseInt(no1)+Integer.parseInt(no2)));
+}
+}
+----------------------------------
+Integer.parseInt - To convert from String to int
+Float.parseFloat - To convert from String to float
+---------------------------------
+1323. Maximum 69 Number
+class Solution {
+    public int maximum69Number (int num) {
+        char[] c=String.valueOf(num).toCharArray();
+        for(int i=0;i<c.length;i++)
+        {
+            if(c[i]=='6')
+            {
+                c[i]='9';
+                break;
+            }
+        }
+        return Integer.parseInt(new String(c));
+    }
+}
+-------------------------------------------------------------
+
+6-7-2025<--
+
+1. Factorial Value
+ 
+import java.util.Scanner;
+class Codechef
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+Scanner sc=new Scanner(System.in);
+int no=sc.nextInt();
+int fact=1;
+for(int i=1;i<=no;i++)
+{
+    fact=fact*i;
+}
+System.out.println("Factorial Value is : " + fact);
+	}
+}
+--------------------------
+2. Sum of Natural Numbers
+import java.util.Scanner;
+class Codechef
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+Scanner sc=new Scanner(System.in);
+int no=sc.nextInt();
+int sum=0;
+for(int i=1;i<=no;i++)
+{
+    sum=sum+i;;
+}
+System.out.println"Sum of Natural Number is : " + sum);
+	}
+}
+--------------------------
+3. Fibnoacci Series
+
+import java.util.Scanner;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc=new Scanner(System.in);
+int no=sc.nextInt();
+int f1=0,f2=1,f3=0;
+for(int i=1;i<=no;i++)
+{
+     f3=f1+f2;
+     System.out.print(f3 + " ");
+     f1=f2;
+     f2=f3;
+} // i++
+}
+}
+----------------------------
+4. Multiply of Digits
+input : 1234
+output : 24
+
+Constraints : Convert negative input as positive
+
+Solution:
+import java.util.Scanner;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc=new Scanner(System.in);
+int no=sc.nextInt();
+int num=Math.abs(no);
+int sum=1;
+while(no>0)
+{
+sum=sum*(no%10);
+no=no/10;
+}
+System.out.println("Product is : " + sum);
+}
+}
+----------------------- 
+5. Prime No
+
+import java.util.Scanner;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc=new Scanner(System.in);
+int no=sc.nextInt();
+int flag=0;
+for(int i=2;i<no;i++)
+{
+if(no%i ==0)
+{
+	flag=1;
+                  break;
+}
+else
+{
+	flag=0;
+}
+}
+if(flag==0)
+System.out.println("Prime No ");
+else
+System.out.println("Not Prime No ");
+}
+}
+----------------------------------
+6. Armstrong No
+
+1 5 3 , 3 7 0 , 3 7 1 - Three digits armstrong number
+
+3 * 3 * 3 =   27
+5 * 5 * 5 = 125
+1 * 1 * 1 =     1
+            -------------
+                1 5 3
+            ---------------
+----------------------------------
+7. Armstrong No
+
+Ex : Print all armstrong numbers from 3 digits, 4 digits and five digits
+--------------------------------
+ import java.util.Scanner;
+
+class Codechef1 {
+    public static void main(String[] args) throws java.lang.Exception {
+
+        for (int no = 100; no < 100000; no++) {
+            int sum = 0, m= no;
+            String str = String.valueOf(no);
+
+            while (m> 0) {
+                int a= m% 10;
+                sum += (int) Math.pow(a, str.length());
+                m/= 10;
+            }
+
+            if (sum == no) {
+                System.out.println("Armstrong : " + no);
+            }
+        }
+    }
+}
+----------------------------------
+8. Perfect Number
+6 = 1 , 2 , 3  = 6
+28 = 1 + 2 + 4 + 7 + 14 = 28
+
+Sum of factor number (exclusive given number ) is same as given number.
+
+import java.util.Scanner;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc=new Scanner(System.in);
+int no=sc.nextInt();
+int sum=0;
+for(int i=1;i<no;i++)
+{ 
+	if(no%i ==0)
+	sum=sum+i;
+}
+if(sum==no)
+System.out.println("Perfect No : " + no); 
+else
+System.out.println("Not Perfect No : " + no); 
+}
+} 
+----------------------------
+9. Arithmetic Sequence
+
+input: 2, 4, 20
+6, 10, 14 , 18
+
+import java.util.Scanner;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter First term : "); 
+int ft=sc.nextInt();
+System.out.print("Enter Common diff : "); 
+int d=sc.nextInt();
+System.out.print("Enter No of Terms : "); 
+int no=sc.nextInt();
+int term=0;
+for(int i=1;i<no;i++)
+{
+term=ft+i*d; // Main logic
+System.out.print(term + " ");
+}
+}
+} 
+----------------------------
+10 . Print positive and negative square number of given range
+input: 5
+output:  -25 -16 -9 -4 -1 1 4 9 16 25
+----------------------------
+ 
+
+import java.util.Scanner;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc=new Scanner(System.in); 
+ 
+System.out.print("Enter Nooo  : "); 
+int no=sc.nextInt();
+int term=0;
+for(int i=no;i>=-no;i--)
+{ 
+if(i>0)
+{ 
+System.out.print(-(i*i)+ " , ");
+}
+else
+{
+System.out.print ( i*i+ " ");
+}
+} 
+}
+} 
+
+-------------------------------------------
+
+15.pell number Sequence
+
+Rules
+>first numer 1
+>second number 2
+>next  number = 2 * p-1+p-2
+	      = 2 * previous number + second prevois number	
+
+
+0 1 2 3  4   5   6   7   8   9   10
+1 2 5 12 29  50  129 208 542
+Solution:
+
+16)padoven values
+17)ugly values and not ugly values
+
+
+1.factorial
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc = new Scanner(System.in);
+int n= sc.nextInt();
+int fact=1;
+for(int i=1;i<=n;i++){
+fact = fact*i;
+}
+System.out.println("Factorial value is : "+fact);
+}
+}
+—------------------------------------------------------
+2. Sum of natural numbers
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc = new Scanner(System.in);
+int n= sc.nextInt();
+int sum=1;
+for(int i=1;i<=n;i++){
+sum = sum+ i;
+}
+System.out.println("Sum of natural numbers : "+sum);
+}
+}
+—----------------------------------------------------------
+3.Fibonacci
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc = new Scanner(System.in);
+int n= sc.nextInt();
+int f1=0,f2=1,f3=0;
+for(int i=1;i<=n;i++){
+f3=f1+f2;
+System.out.print(f3 + " ");
+f1=f2;
+f2=f3;
+}
+}
+}
+—----------------------------------------------
+4.Multiply
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc = new Scanner(System.in);
+int n = sc.nextInt();
+int num = Math.abs(n);
+int sum = 1;
+while(num>0){
+sum = sum*(num%10);
+num=num/10;
+}
+System.out.print("Product is : "+ sum);
+}
+}
+—-----------------------------------------------------------------
+5.Prime num
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc = new Scanner(System.in);
+int n= sc.nextInt();
+int flag=0;
+for(int i=2;i<n;i++){
+if(n%i==0){
+flag=1;
+break;
+}else{
+flag=0;
+}
+}
+if(flag==0){
+System.out.println("The given number is a Prime number : "+n);
+}else{
+System.out.println("The give Number is not a prime number : "+ n);
+}
+}
+}
+—----------------------------------------------------
+6. Armstrong No
+1 5 3 , 3 7 0 , 3 7 1 - Three digits armstrong number
+3 * 3 * 3 = 27
+5 * 5 * 5 = 125
+1 * 1 * 1 = 1
+-------------
+1 5 3
+---------------
+----------------------------------
+7. Armstrong No
+Ex : Print all armstrong numbers from 3 digits, 4 digits and five digits
+--------------------------------
+import java.util.Scanner;
+class Codechef1 {
+public static void main(String[] args) throws java.lang.Exception {
+for (int no = 100; no < 100000; no++) {
+int sum = 0, m= no;
+String str = String.valueOf(no);
+while (m> 0) {
+int a= m% 10;
+sum += (int) Math.pow(a, str.length());
+m/= 10;
+}
+if (sum == no) {
+System.out.println("Armstrong : " + no);
+}
+}
+}
+}
+----------------------------------
+8. Perfect Number
+6 = 1 , 2 , 3 = 6
+28 = 1 + 2 + 4 + 7 + 14 = 28
+Sum of factor number (exclusive given number ) is same as given number.
+import java.util.Scanner;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc=new Scanner(System.in);
+int no=sc.nextInt();
+int sum=0;
+for(int i=1;i<no;i++)
+{
+if(no%i ==0)
+sum=sum+i;
+}
+if(sum==no)
+System.out.println("Perfect No : " + no);
+else
+System.out.println("Not Perfect No : " + no);
+}
+}
+----------------------------
+9. Arithmetic Sequence
+input: 2, 4, 20
+6, 10, 14 , 18
+import java.util.Scanner;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter First term : ");
+int ft=sc.nextInt();
+System.out.print("Enter Common diff : ");
+int d=sc.nextInt();
+System.out.print("Enter No of Terms : ");
+int no=sc.nextInt();
+int term=0;
+for(int i=1;i<no;i++)
+{
+term=ft+i*d; // Main logic
+System.out.print(term + " ");
+}
+}
+}
+----------------------------
+10 . Print positive and negative square number of given range
+input: 5
+output: -25 -16 -9 -4 -1 1 4 9 16 25
+----------------------------
+import java.util.Scanner;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter Nooo : ");
+int no=sc.nextInt();
+int term=0;
+for(int i=no;i>=-no;i--)
+{
+if(i>0)
+{
+System.out.print(-(i*i)+ " , ");
+}
+else
+{
+System.out.print ( i*i+ " ");
+}
+}
+}
+}
+-------------------------------------------
+11.Triangular number
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc = new Scanner(System.in);
+System.out.print("Enternumber : ");
+int n = sc.nextInt();
+int num = 1;
+boolean a = false;
+while(true){
+int t = num*(num+1)/2;
+System.out.print(t+" ");
+if(t==n){
+a = true;
+break;
+}else if (t > n){
+break;
+}
+num++;
+}
+if(a)
+System.out.println("\n"+n+"can form triangle");
+else
+System.out.println("\n"+n+ "cannot form a triangle" );
+}
+}
+—-------------------------------------------------------------------------------
+12.ugly number
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc = new Scanner(System.in);
+System.out.print("Enternumber : ");
+int no = sc.nextInt();
+int n = no;
+int arr[] = {2,3,5};
+for(int factor:arr){
+while(no%factor==0){
+no=no/factor;
+}
+}
+if(n==1)
+System.out.println(n+ "Is Ugly number ");
+else
+System.out.println(n+ "Is not Ugly number" );
+}
+}
+—------------------------------------------------------------------------------
+13. Padovan sequence
+P(n)=p(n-2)+p(n-3)
+initial initial initial
+1 1 1 2 2 3 4 5 7
+0 1 2 3 4 5 6 7 8
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc = new Scanner(System.in);
+System.out.print("Enternumber : ");
+int no = sc.nextInt();
+int p[] = new int[no];
+if(no>2){
+p[0]=1;p[1]=1;p[2]=1;
+}
+for(int i=3;i<no;i++){
+p[i]=p[i-2]+p[i-3];
+}
+for(int arr:p){
+System.out.print(arr+" ");
+}
+}
+}
+—--------------------------------------------------------------------------------------
+14.Stern’s Diatomic Series
+Rules:
+1.it starts with 0,1
+2.if no is even (formula is s(n) = s(n/2));
+3.if no is odd (formula is s(n) = s((n-1)/2))+s((n+1)/2);
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc = new Scanner(System.in);
+System.out.println("Enternumber : ");
+int n = sc.nextInt();
+int s[] = new int[n];
+s[0]=0;s[1]=1;
+for(int i = 2;i<n;i++){
+if(i%2==0){
+s[i] = s[i/2];
+System.out.println("Even : " + s[i]);
+}else{
+s[i] = s[(i-1)/2]+s[(i+1)/2];
+System.out.println("Odd : " + s[i]);
+}
+}
+System.out.print("Index : ");
+for(int i=0;i<n;i++)
+System.out.print(i + " ");
+System.out.println();
+System.out.print("Sequence : ");
+for(int arr:s)
+System.out.print(arr + " ");
+}
+}
+—---------------------------------------------------------------------------
+15.Pell Number Sequence
+Rules
+1. First number 1
+2. Second number 2
+3. Next number = 2*p-1+p-2
+= 2* previous number +second previous number
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+class Codechef
+{
+public static void main (String[] args) throws java.lang.Exception
+{
+Scanner sc = new Scanner(System.in);
+System.out.println("Enternumber : ");
+int n = sc.nextInt();
+int p = 0;
+if(n==0){
+p=0;
+}else if(n==1){
+p=1;
+}else{
+int first = 0;
+int second = 1;
+for(int i =2;i<n;i++){
+p=2*second+first;
+first = second;
+second = p;
+}
+}
+System.out.print(n + "the pell no is : " + p);
+}
+}
+—-------------------------------------------------------------------------------------------
+16)bell number
+-------------------------------------------------------------------------------------------
+17)niven Nuber(Harshad Number)
+
+Given number should be divisible by sum of digits
+18-1+8=9(18%9==0) - Niven Numbber
+12-1+2=3(12%3==0) - Niven number
+
+public static void main(String[] args){
+Scanner sc = new Scanner(System.in);
+int num = sc.nextInt();
+for(int num=1;num<=num;num++){
+int temp =  num,sum=0;
+while(temp>0)
+{
+sum =sum+temp%10;
+temp= tep/10;
+}
+if(sum != 0 && num%sum == 0)
+System.out.println(num + " ");
+}
+}}
+---------------------------------------------------
+18)SYLVESTER sequence
+-->formula
+multipy all previous number +1
+ 2+1 = 3
+ 2*3+1 = 7
+ 2*3*7+1 = 43
+ 2*3*7*43+1 = 1807
+-->2 3 7 43 1807. . . .
+-->code
+import java.util.Scanner;
+public class Main{
+public static void main(String[] args){
+Scanner sc = new Scanner(System.in);
+int num = sc.nextInt();
+long[] terms = new lonh[num];
+terms[0] = 2;
+System.out.println(terms[0]);
+for(int i=1;i<num;i++)
+{
+long product =1;
+for(j=0;j<i;j++)
+{
+product =terms[j];
+}
+terms[i] = product+1;
+System.out.println(terms[i]+" ");
+}
+}
+}
+
+----------------------------------------------
+23)AUTOMORPHIC NUMBER
+
+Anumber square ends with the given number is calles autpmophic number.
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int square = n * n;
+
+        int a = n;
+        int digits = 0;
+
+        while (a > 0) {
+            digits++;
+            a /= 10;
+        }
+
+        int divisor = 1;
+        for (int i = 0; i < digits; i++) {
+            divisor *= 10;
+        }
+
+        if (square % divisor == n)
+            System.out.println("Automorphic Number");
+        else
+            System.out.println("Not an Automorphic Number");
+    }
+}
+
+-------------------------------------------------------------------------------
+---->Arrays problems
+1)import java.util.Scanner;
+public class prg26
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+	    Scanner sc = new Scanner(System.in);
+	    int no = sc.nextInt();
+	    int num = 1;
+	    int arr[][][] = new int[no][no][no];
+	    
+	    for(int m=0;m<no;m++){
+	        System.out.println("matrix: "+m);
+	        for(int i=0;i<no;i++){
+	            for(int j=0;j<no;j++){
+	                arr[m][i][j]=num++;
+	                System.out.println(arr[m][i][j] + " ");
+	            }
+	            System.out.println(" ");
+	        }
+	    }
+	    
+		
+
+	}
+}
+
+2)import java.util.Scanner;
+class Codechef
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+	    Scanner sc = new Scanner(System.in);
+	    int no = sc.nextInt();
+	    int num = 1;
+	    int arr1[][][] = new int[no][no][no];
+	    int arr2[][][] = new int[no][no][no];
+	    int arr3[][][] = new int[no][no][no];
+	    
+	    for(int m=0;m<no;m++){
+	        System.out.println("matrix: "+m);
+	        for(int i=0;i<no;i++){
+	            for(int j=0;j<no;j++){
+	                arr[m][i][j]=num++;
+	                System.out.print(arr[m][i][j] + " ");
+	            }
+	            System.out.println(" ");
+	        }
+	    }
+	    
+		
+
+	}
+}
+-------------------------------------------------------------------------
+13-07-2026*/
+
+import java.util.Scanner;
+public class prg29{
+public static void main(String[] args){
+Scanner sc = Scanner(System.in);
+Systm.out.println("enter a sentence: ");
+String txt = sc.nextLine();
+for(int i=0;i,txt.length();i++)
+{
+if(txt.charAT(i) == '');
+System.out.println(" ");
+else
+System.out.println((char)text.charAt(i)+32);
+}
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
